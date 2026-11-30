@@ -1,0 +1,20 @@
+.env
+.venv/
+__pycache__/
+*.db
+.pytest_cache/
+.env.*
+!.env.example
+*.db-*
+*.pyc
+
+# Keep exported demo/business data and archives out of Git.
+hisabbol-backup*.json
+hisabbol-closing*.txt
+hisabbol*.csv
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.zip
+node_modules/
