@@ -10,9 +10,24 @@ Voice-first digital bookkeeping for India's neighbourhood shops.
 
 **V7.4 · Hackathon prototype · English / हिन्दी / मराठी · Docker · No AI API keys**
 
+[Live demo](https://hisabbol.onrender.com/) · [Source code](https://github.com/abhijeet-ray/HisabBol)
+
 [Quick start](#quick-start) · [Try the product](#try-the-product) · [Architecture](#architecture) · [Testing](#testing) · [Limitations](#limitations)
 
 </div>
+
+## 🌐 Live demo
+
+**[Launch HisabBol V7.4](https://hisabbol.onrender.com/)**
+
+Try the working prototype directly in your browser — no installation, account or AI API key required. For the best voice experience, use Chrome or Edge, allow microphone access and select your preferred language. Typed commands are available if speech recognition is unavailable.
+
+| Resource | Link |
+| --- | --- |
+| Live application | [hisabbol.onrender.com](https://hisabbol.onrender.com/) |
+| Public source code | [github.com/abhijeet-ray/HisabBol](https://github.com/abhijeet-ray/HisabBol) |
+
+> **Hosted demo notice:** The free Render instance may sleep after inactivity, so the first request may take around a minute. Its SQLite storage is ephemeral; records can reset when the service sleeps, restarts or redeploys. The public demo uses shared fictional data, not private user accounts. Please do not enter real customer information or financial records. For persistent local storage and repeatable evaluation, use the Docker setup below.
 
 ## Why HisabBol?
 
@@ -21,6 +36,8 @@ Kirana shopkeepers frequently extend credit (*udhaar*) to regular customers. Dur
 HisabBol lets a shopkeeper speak naturally, review the understood details, confirm the entry and return to serving customers. The ledger is updated only after explicit approval. The product is designed around Indian shop workflows, regional language accessibility and financial trust rather than complex accounting forms.
 
 ## Quick start
+
+Use this local Docker setup for persistent storage and independent evaluation. The public demo above is optional.
 
 **Requirements:** Docker Desktop (Windows/macOS) or Docker Engine with the Compose plugin (Linux). The first build needs internet access to download the Python image and Python packages.
 
@@ -170,7 +187,8 @@ Measure correction rates, voice recognition failures and weekly active usage alo
 - The prototype is designed for a single fictional shop. No authentication, production tenant isolation or encryption at rest is implemented. Do not enter real customer data or expose it as a secure financial service.
 - Recognition quality, available voices, microphone permission and network requirements vary by browser and operating system. The local rule-based parser supports tested patterns, not unrestricted conversation.
 - Hindi, English and Marathi are supported in common UI controls and prompts; some legacy labels and errors remain English.
-- Separate practice and main databases are not per-visitor accounts. The practice ledger is shared by visitors to an instance.
+- Separate practice and main databases are not per-visitor accounts. Both ledgers are shared by visitors to the public instance.
+- The free hosted demo does not provide durable SQLite storage. Local Docker uses a persistent named volume; these are separate deployments.
 - No measured voice accuracy, user-study outcomes or production security claims are made.
 
 ## Repository guide
