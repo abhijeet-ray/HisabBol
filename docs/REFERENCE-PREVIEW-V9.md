@@ -1,0 +1,9 @@
+# Reference-based owner preview
+
+The functional baseline is the intact Depth Pass on 8036. The rejected structural candidate on 8037 and all earlier previews remain separate. Run .\Start-HisabCore.ps1 here to start 8038 with its own fictional database. Laptop: http://127.0.0.1:8038/. Android: http://localhost:8038/ on the existing wireless ADB transport. Stop 8038 with Ctrl+C in its launcher and reopen 8036 for rollback. Remove only tcp:8038 if removing forwarding.
+
+The supplied reference was rendered at 390 x 844 and 1280 x 844 in both themes. The preview follows its voice-first mobile ordering, centered orb, surface separation, desktop balance/voice alignment and floating dock. The HTML sample records, fake dialogs and simulated approval were excluded. Actual ledger amounts, records, review terms, receipt links, parser and transaction behavior all remain bound to the working app. The mobile review uses an in-flow approval sheet so the existing focus and approval behavior remain intact.
+
+The idle assistant shows the full-size live microphone and real typed/dictation action. The dock microphone runs the same handler. Both expand the actual assistant. Minimize preserves unsent text, an active recording and any pending transaction by refusing to collapse a live turn. More contains original buttons and handlers. The document title, HTML structure, CSS and the added presentation adapter are the only application changes.
+
+All 41 Python tests, eight JavaScript syntax checks, ten widths, landscape, themes, locale checks, keyboard workflows, Node conversation, concurrency and simulated recovery passed. The added browser assertions cover the real idle orb, Type or dictate expansion, minimization, and More destinations. Transcript corpus scores stayed 68/72 raw, 71/72 after the existing adjudications, then 44/44, 36/36 and 15/16. Real-device visual approval is separate from automated and functional checks.

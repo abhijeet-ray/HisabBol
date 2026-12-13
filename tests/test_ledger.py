@@ -1,12 +1,32 @@
+import atexit
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from fastapi.testclient import TestClient
+from fastapi.testclient import TestClient as FastAPITestClient
 import unittest
+from uuid import uuid4
+from secrets import token_urlsafe
 
 folder=TemporaryDirectory()
 os.environ['HISABBOL_DB_PATH']=str(Path(folder.name)/'test.db')
-from app import app
+os.environ['HISABBOL_DEMO_MODE']='local'
+TEST_ADMIN_TOKEN=token_urlsafe(32)
+os.environ['HISABBOL_ADMIN_TOKEN']=TEST_ADMIN_TOKEN
+from app import app, demo_engine, main_engine
+
+
+class TestClient(FastAPITestClient):
+    def __init__(self, app):
+        super().__init__(app,headers={'Authorization':'Bearer '+TEST_ADMIN_TOKEN})
+
+
+@atexit.register
+def close_test_databases():
+    # All test modules share this fixture. Windows requires pooled handles
+    # to close before the temporary directory can unlink either database.
+    demo_engine.dispose()
+    main_engine.dispose()
+    folder.cleanup()
 
 class LedgerTests(unittest.TestCase):
     def test_voice_vocabulary(self):
@@ -34,6 +54,7 @@ class LedgerTests(unittest.TestCase):
     def test_workflows(self):
         with TestClient(app) as c:
             def post(path,body):
+                if path=='drafts':body={**body,'operation_id':uuid4().hex}
                 r=c.post('/api/'+path,json=body);self.assertEqual(r.status_code,200,r.text);return r.json()
             def interpret(text):return post('interpret',{'text':text})
             self.assertEqual(c.get('/').status_code,200)
@@ -52,12 +73,13 @@ class LedgerTests(unittest.TestCase):
             initial=c.get('/api/dashboard').json()
             d=post('drafts',{'customer_id':'ramesh','kind':'credit','amount':30000})
             self.assertEqual(c.get('/api/dashboard').json()['outstanding'],initial['outstanding'])
-            self.assertEqual(c.post('/api/drafts/'+d['id']+'/confirm',json={'confirm':False}).status_code,400)
-            for _ in range(2):self.assertEqual(post('drafts/'+d['id']+'/confirm',{'confirm':True})['balance'],155000)
+            self.assertEqual(c.post('/api/drafts/'+d['id']+'/confirm',json={'confirm':False,'reviewed_kind':d['kind'],'review_revision':d['review_revision']}).status_code,400)
+            approval={'confirm':True,'reviewed_kind':'credit','review_revision':d['review_revision']}
+            for _ in range(2):self.assertEqual(post('drafts/'+d['id']+'/confirm',approval)['balance'],155000)
             self.assertEqual(c.get('/api/dashboard').json()['outstanding'],initial['outstanding']+30000)
             d=post('drafts',{'customer_id':'sita','kind':'repayment','amount':50000});post('drafts/'+d['id']+'/cancel',{})
-            self.assertEqual(c.post('/api/drafts/'+d['id']+'/confirm',json={'confirm':True}).status_code,409)
-            d=post('drafts',{'customer_id':'sita','kind':'repayment','amount':50000});self.assertEqual(post('drafts/'+d['id']+'/confirm',{'confirm':True})['balance'],35000)
+            self.assertEqual(c.post('/api/drafts/'+d['id']+'/confirm',json={'confirm':True,'reviewed_kind':d['kind'],'review_revision':d['review_revision']}).status_code,409)
+            d=post('drafts',{'customer_id':'sita','kind':'repayment','amount':50000});self.assertEqual(post('drafts/'+d['id']+'/confirm',{'confirm':True,'reviewed_kind':'repayment','review_revision':d['review_revision']})['balance'],35000)
             self.assertEqual(c.post('/api/drafts',json={'customer_id':'sita','kind':'credit','amount':-1}).status_code,422)
         with TestClient(app) as c:self.assertEqual(c.get('/api/dashboard').json()['count'],initial['count']+2)
 if __name__=='__main__':unittest.main()

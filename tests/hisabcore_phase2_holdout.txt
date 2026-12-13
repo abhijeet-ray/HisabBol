@@ -1,0 +1,16 @@
+Ramesh Sharma ko 1k credit|C ramesh 100000
+Amit Verma ko dedh hazar rupees on credit|C amitv 150000
+मीना जोशीला साडे तीनशे रुपये उधारी द्या|C meena 35000
+Add another dhai sau to her tab|C sita 25000 sita
+त्याला ८४ रुपये उधारी द्या|C sunil 8400 sunil
+What is this customer's balance?|B amitp _ amitp
+उसका कितना बाकी है|B meena _ meena
+She only returned 67 rupees|R sita 6700 sita
+He repaid INR 17 to Vijay|? customer _ _ ramesh
+Sita Patil ने ८८ डॉलर वापस किए|? amount
+Give him 1k or 2k on credit|? amount _ _ ramesh
+उसे ६३ रुपये उधार मत दो|? unsafe _ _ ramesh
+Change it to 1k please|A 100000
+Change it to 1k tomorrow|A -
+Change it to 2k packets|A -
+Show today's football summary|? intent

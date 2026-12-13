@@ -1,6 +1,5 @@
 from unittest import TestCase
-from fastapi.testclient import TestClient
-from test_ledger import app
+from test_ledger import TestClient, app
 
 class VoiceCommandTests(TestCase):
     def test_natural_voice_variations(self):

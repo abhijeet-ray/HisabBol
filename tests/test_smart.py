@@ -1,22 +1,24 @@
 from unittest import TestCase
-from fastapi.testclient import TestClient
-from test_ledger import app
+from test_ledger import TestClient, app
 from datetime import datetime,timedelta,timezone
+from uuid import uuid4
 import copy
 
 class SmartTests(TestCase):
     def test_smart_profile_limit_receipt_and_promise(self):
         with TestClient(app) as c:
             def post(path,b,code=200):
+                if path=='drafts':b={**b,'operation_id':uuid4().hex}
                 r=c.post('/api/'+path,json=b);self.assertEqual(r.status_code,code,r.text);return r.json()
             i=post('customers',{'name':'Smart Test Customer'})['id']
             post(f'customers/{i}/profile',{'aliases':'Smart bhai, स्मार्ट भाई','credit_limit':20000})
             d=post('interpret',{'text':'Smart bhai ko 300 udhaar do'});self.assertEqual(d['customer']['id'],i)
             d=post('drafts',{'customer_id':i,'kind':'credit','amount':30000});self.assertTrue(d['limit_exceeded'])
-            post('drafts/'+d['id']+'/confirm',{'confirm':True},409)
+            approval={'confirm':True,'reviewed_kind':d['kind'],'review_revision':d['review_revision']}
+            post('drafts/'+d['id']+'/confirm',approval,409)
             self.assertFalse(any(t['id']==d['id'] for t in c.get('/api/dashboard').json()['history']))
-            post('drafts/'+d['id']+'/confirm',{'confirm':True,'accept_limit':True})
-            post('drafts/'+d['id']+'/confirm',{'confirm':True})
+            post('drafts/'+d['id']+'/confirm',{**approval,'accept_limit':True})
+            post('drafts/'+d['id']+'/confirm',approval)
             r=c.get('/api/receipts/'+d['id']).json();self.assertEqual((r['before'],r['after']),(0,30000))
             p={'customer_id':i,'amount':10000,'due':(datetime.now(timezone.utc)+timedelta(days=1)).date().isoformat(),'confirm':True}
             before=c.get('/api/dashboard').json()['outstanding'];q=post('promises',p);self.assertEqual(q['id'],post('promises',p)['id']);self.assertEqual(before,c.get('/api/dashboard').json()['outstanding'])
@@ -32,6 +34,22 @@ class SmartTests(TestCase):
             self.assertEqual(c.post('/api/restore',json={'backup':original,'confirm':True}).status_code,200)
             self.assertEqual(c.get('/api/dashboard').json()['outstanding'],before)
             self.assertEqual(c.get('/api/backup').json()['tables'],original['tables'])
+            self.assertEqual(original['format'],'hisabbol-7')
+            pending=c.post('/api/drafts',json={
+                'customer_id':'ramesh','kind':'credit','amount':100,'operation_id':uuid4().hex
+            }).raise_for_status().json()
+            legacy=copy.deepcopy(original)
+            legacy['format']='hisabbol-6'
+            del legacy['tables']['hb_draft_operations']
+            legacy['tables']['hb_drafts'].append({key:pending[key] for key in
+                ('id','customer_id','kind','amount','created','status')})
+            self.assertEqual(c.post('/api/restore',json={'backup':legacy,'confirm':True}).status_code,400)
+            legacy['tables']['hb_drafts'].pop()
+            c.post('/api/restore',json={'backup':legacy,'confirm':True}).raise_for_status()
+            approval={'confirm':True,'reviewed_kind':pending['kind'],
+                      'review_revision':pending['review_revision']}
+            self.assertEqual(c.post('/api/drafts/'+pending['id']+'/confirm',json=approval).status_code,404)
+            self.assertEqual(c.get('/api/backup').json()['tables']['hb_draft_operations'],[])
     def test_safety_and_guided_inputs(self):
         with TestClient(app) as c:
             def run(t):return c.post('/api/interpret',json={'text':t}).json()

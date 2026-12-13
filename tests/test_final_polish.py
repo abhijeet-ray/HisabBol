@@ -1,7 +1,6 @@
 """Transcript fixtures are not an acoustic accuracy benchmark."""
 from unittest import TestCase
-from fastapi.testclient import TestClient
-from test_ledger import app
+from test_ledger import TestClient, app
 
 class FinalPolishTests(TestCase):
     def test_130_multilingual_command_variations(self):
