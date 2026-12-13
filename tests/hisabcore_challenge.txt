@@ -1,0 +1,44 @@
+Ramesh paid me ₹18|R ramesh 1800
+I just paid Ramesh ₹18|? intent
+We have repaid Sita Patil ₹27|? intent
+I received ₹24 from Sita Patil|R sita 2400
+I gave Sita Patil ₹26 in credit|C sita 2600
+Ramesh paid ₹33 to Vijay|? intent
+Ramesh paid ₹33 to us|R ramesh 3300
+मैंने रमेश को ९४ रुपये दिए|? intent
+रमेश ने मुझे ९४ रुपये दिए|R ramesh 9400
+मैंने सीता को ७३ रुपये उधार दिए|C sita 7300
+मी रमेशला ६२ रुपये परत दिले|? intent
+रमेशने मला ६२ रुपये परत दिले|R ramesh 6200
+Maine Sita ko 28 rupaye diye|? intent
+Sita ne mujhe 28 rupaye diye|R sita 2800
+Ramesh paid USD19|? amount
+Sita deposited 28EUR|? amount
+Meena repaid £32|? amount
+रमेश ने ३६ डॉलर वापस दिए|? amount
+Sita repaid 25 Pakistani rupees|? amount
+Sita repaid INR52.40|R sita 5240
+Ramesh ko १७ रुपये उधार दो लेकिन दर्ज मत करो|? unsafe
+सीता को ₹७२ उधार न करें|? unsafe
+सीताला ६१ रुपये उधारी देऊ नका|? unsafe
+रमेशने ८३ रुपये भरले नाहीत|? unsafe
+Meena ko 56 credit nako|? unsafe
+Meena Patil ne 82 cash wapas nahi diya|? unsafe
+सीताच्या खात्यावर ७६ रुपये टाका|C sita 7600
+रमेशच्या खात्यावर ८८ टाका|C ramesh 8800
+Tell me her outstanding balance|B sita _ sita
+Show his remaining balance|? customer
+आज मला वेळ सांगा|? intent
+Today show the weather|? intent
+Amit repaid ₹37|? customer
+Amit Patel repaid ₹37|R amitp 3700
+Make it AED 14|A -
+Change it to €14|A -
+Nahi, INR25 kar do|A 2500
+नाही, ₹३३ करा|A 3300
+Don't make it 75|A -
+रक्कम ८८ करा|A 8800
+68 or 79|A -
+रमेशला ५७ रुपये उधारी द्या|C ramesh 5700
+Show today's cricket summary|? intent
+नको ₹५०|A -

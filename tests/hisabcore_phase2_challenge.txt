@@ -1,0 +1,36 @@
+Ramesh Sharma credit dhai sau rupaye|C ramesh 25000
+Sita Patil ko dedh hazaar udhaar likh do|C sita 150000
+Meena Joshi ko saadhe teen sau rupees credit|C meena 35000
+Sunil Yadav ko teen hazaar paanch sau rupees credit|C sunil 350000
+सीताला अडीचशे रुपये उधारी द्या|C sita 25000
+रमेशचे किती पैसे बाकी आहेत|B ramesh
+Ramesh ji ka balance batao|B ramesh
+How much does this customer owe?|B sita _ sita
+What is her balance?|B meena _ meena
+How much does this customer owe?|? customer
+उसका कितना बकाया है|B ramesh _ ramesh
+तिच्याकडे किती बाकी आहे|B sita _ sita
+She just paid another 39 rupees|R sita 3900 sita
+He repaid 41 rupees for Vijay|? customer _ _ ramesh
+Add another 64 rupees to his tab|C ramesh 6400 ramesh
+Give her 52 rupees on credit|C sita 5200 sita
+Give her 52 rupees on credit|? customer
+उसे ५१ रुपये उधार दो|C meena 5100 meena
+तिला ६९ रुपये उधारी द्या|C sita 6900 sita
+नको, तिला ६९ रुपये उधारी देऊ नका|? unsafe _ _ sita
+He repaid INR21|R ramesh 2100 ramesh
+He paid USD21|? amount _ _ ramesh
+Give him 20 or 25 rupees on credit|? amount _ _ ramesh
+Give him ₹65 on credit for Vijay|? customer _ _ ramesh
+Sita Patil paid 32 rupees|R sita 3200 ramesh
+Amit paid 131 rupees|? customer _ _ ramesh
+रमेशला 2k रुपये उधारी द्या|C ramesh 200000
+Sita Patil credit USD2k|? amount
+Give him 2k kg on credit|? customer _ _ ramesh
+Make it 2k|A 200000
+Nahi, dhai sau kar do|A 25000
+Change it to 2k or 3k|A -
+Make it £2k|A -
+Make it 2k kg|A -
+नको ₹८९|A -
+Make it 2.5k|A -

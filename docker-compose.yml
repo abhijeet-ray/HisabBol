@@ -2,9 +2,11 @@ services:
   hisabbol:
     build: .
     ports:
-      - "8000:8000"
+      - "${HISABBOL_BIND_HOST:-127.0.0.1}:${HISABBOL_PORT:-8000}:8000"
     environment:
-      HISABBOL_DB_PATH: /data/hisabbol.db
+      HISABBOL_DB_PATH: /data/hisabbol-v8-demo.db
+      HISABBOL_DEMO_MODE: ${HISABBOL_DEMO_MODE:-public}
+      HISABBOL_ADMIN_TOKEN: ${HISABBOL_ADMIN_TOKEN:-}
     volumes:
       - ledger_data:/data
     healthcheck:

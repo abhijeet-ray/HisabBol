@@ -1,6 +1,6 @@
 from unittest import TestCase
-from fastapi.testclient import TestClient
-from test_ledger import app
+from uuid import uuid4
+from test_ledger import TestClient, app
 
 class LiveTests(TestCase):
     def test_sandbox_isolation_and_reset(self):
@@ -13,10 +13,10 @@ class LiveTests(TestCase):
             self.assertEqual(c.post('/sandbox/api/reset-sandbox',json={'confirm':False}).status_code,400)
             c.post('/sandbox/api/reset-sandbox',json={'confirm':True}).raise_for_status()
             initial=c.get('/sandbox/api/dashboard').json()['outstanding']
-            d=c.post('/sandbox/api/drafts',json={'customer_id':'ramesh','kind':'credit','amount':32100}).json()
+            d=c.post('/sandbox/api/drafts',json={'customer_id':'ramesh','kind':'credit','amount':32100,'operation_id':uuid4().hex}).json()
             self.assertEqual(c.get('/sandbox/api/dashboard').json()['outstanding'],initial)
-            self.assertEqual(c.post('/api/drafts/'+d['id']+'/confirm',json={'confirm':True}).status_code,404)
-            for _ in range(2):c.post('/sandbox/api/drafts/'+d['id']+'/confirm',json={'confirm':True}).raise_for_status()
+            self.assertEqual(c.post('/api/drafts/'+d['id']+'/confirm',json={'confirm':True,'reviewed_kind':d['kind'],'review_revision':d['review_revision']}).status_code,404)
+            for _ in range(2):c.post('/sandbox/api/drafts/'+d['id']+'/confirm',json={'confirm':True,'reviewed_kind':d['kind'],'review_revision':d['review_revision']}).raise_for_status()
             self.assertEqual(c.get('/sandbox/api/dashboard').json()['outstanding'],initial+32100)
             self.assertEqual(c.get('/api/dashboard').json()['outstanding'],main)
             c.post('/sandbox/api/reset-sandbox',json={'confirm':True}).raise_for_status()
